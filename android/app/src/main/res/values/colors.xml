@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#4050FB</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+
+    <color name="green">#4CAF50</color>
+    <color name="yellow">#FFEB3B</color>
+    <color name="red">#F44336</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="idTitle">#232323</color>
+    <color name="idValue">#2C2C2C</color>
+
+
+
+    <color name="blue">#1570EF</color>
+    <color name="activity_bg">#F7F8F9</color>
+    <color name="app_background">@color/activity_bg</color>
+    <color name="button_color_vis2">#1D2125</color>
+    <color name="color_white_vis">#FFFFFF</color>
+    <color name="dedede">#dedede</color>
+    <color name="app_text">@color/color_black_vis</color>
+    <color name="color_black_vis">#22272B</color>
+    <color name="color_text_light_vis">@color/text_color_grey_vis2</color>
+    <color name="text_color_grey_vis2">#8590A2</color>
+    <color name="color_gray_vis">#F3F3F3</color>
+<!--    <color name="color_gray_vis">#dedede</color>-->
+    <color name="full_transparent">#00000000</color>
+    <color name="gray">#63D3D3D3</color>
+    <color name="color_text_green_vis">#1D9619</color>
+    <color name="color_orange_vis">#FF8A3A</color>
+    <color name="top_red_gradient_color">#FEAE96</color>
+    <color name="bottom_red_gradient_color">#FE0944</color>
+
+    <color name="top_green_gradient_color">#15CDA7</color>
+    <color name="bottom_green_gradient_color">#0A9A97</color>
+
+    <color name="top_yellow_gradient_color">#E0D53F</color>
+    <color name="bottom_yellow_gradient_color">#FD6500</color>
+
+
+    <color name="detected_text_color">#D92D20</color>
+    <color name="undetected_text_color">#027A48</color>
+    <color name="border_color">#EAECF0</color>
+    <color name="grey">#666666</color>
+    <color name="title_text">#667085</color>
+    <color name="light_blue">#4050FB</color>
+    <color name="white_40_opacity">#66FFFFFF</color>
+    <color name="text_grey">#666666</color>
+
+
+    <!-- Background / Surface -->
+    <color name="background">#FFFFFF</color>
+    <color name="card">#FFFFFF</color>
+
+    <!-- Text -->
+    <color name="foreground">#030213</color>
+    <color name="muted_foreground">#717182</color>
+
+    <!-- Primary -->
+    <color name="primary">#030213</color>
+    <color name="primary_foreground">#FFFFFF</color>
+    <color name="primary_10">#1A030213</color>
+    <color name="primary_20">#33030213</color>
+
+    <!-- Muted / Accent -->
+    <color name="muted">#ECECF0</color>
+    <color name="accent">#E9EBEF</color>
+
+    <!-- Destructive (Bot state) -->
+    <color name="destructive">#D4183D</color>
+    <color name="destructive_foreground">#FFFFFF</color>
+
+    <!-- Border -->
+    <color name="border">#1A000000</color>
+
+    <!-- Chart / Accent colors -->
+    <color name="chart_red">#EF4444</color>
+    <color name="chart_blue">#3B82F6</color>
+    <color name="chart_green">#22C55E</color>
+
+    <!-- Named semantic colors matching web classes -->
+    <color name="color_blue_500">#3B82F6</color>
+    <color name="color_yellow_500">#EAB308</color>
+    <color name="color_green_500">#22C55E</color>
+    <color name="color_green_400">#4ADE80</color>
+    <color name="color_orange_500">#F97316</color>
+    <color name="color_red_500">#EF4444</color>
+    <color name="color_purple_500">#A855F7</color>
+
+    <!-- Risk level colors -->
+    <color name="risk_very_low">#22C55E</color>
+    <color name="risk_low">#4ADE80</color>
+    <color name="risk_medium">#EAB308</color>
+    <color name="risk_high">#F97316</color>
+    <color name="risk_critical">#EF4444</color>
+
+
+    <color name="risk_card_bg">#FFF0F0F5</color>  <!-- very light pinkish -->
+    <color name="risk_text_dark">#1A1A2E</color>
+    <color name="risk_text_secondary">#474747</color>
+
+</resources>

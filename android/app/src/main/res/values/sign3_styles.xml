@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign3 rule action dialog colours. Name is passed from Dart as
+         'Theme.FraudSdk.RuleActionDialog'. Parent comes from the Sign3 Android SDK. -->
+    <style name="Theme.FraudSdk.RuleActionDialog" parent="Sign3DialogTheme">
+        <item name="sign3DialogSurfaceColor">@color/white</item>
+        <item name="sign3DialogTitleColor">@color/idTitle</item>
+        <item name="sign3DialogMessageColor">@color/idValue</item>
+        <item name="sign3DialogAppTileColor">@color/activity_bg</item>
+        <item name="sign3DialogRestrictedColor">@color/red</item>
+        <item name="sign3DialogWarningColor">@color/purple_500</item>
+        <item name="sign3DialogRestrictedButtonTextColor">@color/white</item>
+        <item name="sign3DialogWarningButtonTextColor">@color/black</item>
+    </style>
+</resources>
