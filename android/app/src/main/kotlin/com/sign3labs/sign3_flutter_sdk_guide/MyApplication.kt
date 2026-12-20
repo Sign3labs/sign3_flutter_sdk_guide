@@ -15,7 +15,6 @@ class MyApplication : FlutterApplication() {
                 clientId = "<SIGN3_CLIENT_ID>",
                 secret = "<SIGN3_CLIENT_SECRET>",
                 env = OptionsBuilder.ENV_DEV,
-                baseUrl = "https://intelligence-internal.sign3.in",
                 sslPinning = false
             )
             sign3IntelligencePlugin.initAsync(this)

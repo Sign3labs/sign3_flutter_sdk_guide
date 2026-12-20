@@ -15,8 +15,7 @@ import fraud_sdk_flutter
         clientId: "<SIGN3_CLIENT_ID>",
         secret: "<SIGN3_CLIENT_SECRET>",
         env: OptionsBuilder.ENV_DEV,
-        sslPinning: false,
-        baseUrl: "https://intelligence-internal.sign3.in/"
+        sslPinning: false
       )
       fraudSdkFlutterPlugin.initAsync()
     }
