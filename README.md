@@ -6,11 +6,11 @@ The Sign3 SDK is a fraud prevention toolkit designed to assess device security, 
 
 ### Add the latest version to your `pubspec.yaml` file.
 1. We continuously enhance our fraud library with new features, bug fixes, and security updates. To stay protected against evolving fraud risks, we recommend updating to the latest SDK version.
-    - Visit [latest_version](https://pub.dev/packages/fraud_sdk_flutter) for the latest version and check the Changelog for more details.
+    - Visit [latest_version](https://pub.dev/packages/flutter_intelligence_sign3) for the latest version and check the Changelog for more details.
 
       ```dependency
       dependencies:
-        fraud_sdk_flutter: ^2.1.4
+        flutter_intelligence_sign3: ^x.x.x
       ```
 
 ## Setup For Android
@@ -109,7 +109,7 @@ public class MyApplication extends FlutterApplication {
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
 <!-- Uncomment below line if minSdk is lower than 23 -->
-<!-- <uses-sdk tools:overrideLibrary="com.sign3.intelligence.fraud_sdk_flutter"/> -->
+<!-- <uses-sdk tools:overrideLibrary="com.sign3.intelligence.flutter_intelligence_sign3"/> -->
 
 <!-- Optional: Add any of the below location permission to get the location data from sdk --> 
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -135,7 +135,7 @@ public class MyApplication extends FlutterApplication {
 
 ### Enable Swift Package Manager
 
-The iOS side of this plugin is distributed as a Swift package, so Flutter's Swift Package Manager support must be turned on:
+The iOS side of this plugin is distributed as a Swift package (there is no CocoaPods podspec), so Flutter's Swift Package Manager support must be turned on:
 
 ```
 flutter config --enable-swift-package-manager
@@ -143,7 +143,7 @@ flutter config --enable-swift-package-manager
 
 The next `flutter run` / `flutter build ios` migrates your Xcode project and fetches the native Sign3Intelligence SDK automatically.
 
-The plugin's Swift package (`ios/fraud_sdk_flutter/Package.swift`) pulls the native `Sign3Intelligence` iOS SDK (version `1.1.9`) from `https://github.com/Sign3labs/sign3intelligence-ios-sdk-swift-package.git`. You do not add the native SDK yourself. Xcode 15 or later is required, and the iOS deployment target must be 15.0 in `ios/Podfile` (if your app has one) and in the Runner target:
+The plugin's Swift package (`ios/flutter_intelligence_sign3/Package.swift`) pulls the native `Sign3Intelligence` iOS SDK (version `1.1.9`) from `https://github.com/Sign3labs/sign3intelligence-ios-sdk-swift-package.git`. You do not add the native SDK yourself. Xcode 15 or later is required, and the iOS deployment target must be 15.0 in `ios/Podfile` (if your app has one) and in the Runner target:
 
 ```ruby
 platform :ios, '15.0'
@@ -210,7 +210,7 @@ iCloud must be enabled and configured with a CloudKit container for the SDK to c
 - Use the `ClientID` and `Client Secret` shared with the credentials document.
 
 ``` swift
-import fraud_sdk_flutter
+import flutter_intelligence_sign3
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -224,13 +224,13 @@ import fraud_sdk_flutter
         GeneratedPluginRegistrant.register(with: self)
       
         if #available(iOS 15.0, *) {
-            let fraudSdkFlutterPlugin = FraudSdkFlutterPlugin()
+            let flutterIntelligenceSign3Plugin = FlutterIntelligenceSign3Plugin()
             OptionsBuilder.build(
                 clientId: "<CLIENT_ID>",
                 secret: "<CLIENT_SECRET>",
                 env: OptionsBuilder.ENV_DEV,
                 sslPinning: false) // Optional: If you want SSL pinning in API calls, default value is false.
-            fraudSdkFlutterPlugin.initAsync()
+            flutterIntelligenceSign3Plugin.initAsync()
         }
 
         return super.application(
@@ -294,8 +294,8 @@ When the intelligence response carries a rule action of type WARNING or BLOCK, t
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:fraud_sdk_flutter/fraud_sdk_flutter.dart';
-import 'package:fraud_sdk_flutter/model/rule_action_dialog_theme.dart';
+import 'package:flutter_intelligence_sign3/flutter_intelligence_sign3.dart';
+import 'package:flutter_intelligence_sign3/model/rule_action_dialog_theme.dart';
 
 Future<void> getIntelligence() async {
   try {
@@ -509,18 +509,6 @@ Future<void> getIntelligence() async {
     },
     "additionalData": {},
     "factoryResetTime": 1743419662000,
-    "appliedRules": {
-        "rules": {
-            "102 : Screen mirrored": 0,
-            "105 : Unusual Behaviour": "",
-            "109 : Transaction into black listed account": "",
-            "110 : Blacklist phone number": "",
-            "55 : VPN enabled": 0,
-            "58 : Remote access apps installed": "",
-            "6 : Professional profiles exists": 0
-        },
-        "totalScore": 50.0
-    },
     "genuineInstall": false,
     "developerOptionsEnabled": true,
     "usbDebugging": true,
@@ -577,7 +565,6 @@ Future<void> getIntelligence() async {
 | deviceMeta                | object           | Contains all device-related information such as brand, model, screen resolution, total storage, etc.                                                                                                                                                                                                                                                                                                          | {}                        |
 | appAnalytics              | object           | An object containing an affinity field, which holds key-value pairs where each key is a category (e.g., entertainment, tech, gaming), and the value is a floating-point number between 0 and 1 representing the user's affinity score for that category. Higher scores indicate stronger interest, and lower scores suggest less interest. These scores are based on the apps installed on the user's device. | {} |
 | additionalData            | object           | Reserved for any extra or custom data not present in the IntelligenceResponse, providing a customized response based on specific requirements.                                                                                                                                                                                                                                                                | {} |
-| appliedRules              | object           | Returns the list of applied rules alongside the decision output, enabling the app to take immediate action (e.g., allow, warn, block) based on the exact rules fired.                                                                                                                                                                                                                                         | {} |
 | genuineInstall            | boolean          | Indicates whether the application is installed from a trusted and official source.                                                                                                                                                                                                                                                                                                                            | false |
 | developerOptionsEnabled   | boolean          | Indicates whether Developer Options are enabled on the device.                                                                                                                                                                                                                                                                                                                                                | false |
 | usbDebugging              | boolean          | Indicates whether USB debugging is currently enabled on the device.                                                                                                                                                                                                                                                                                                                                           | false |
