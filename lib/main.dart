@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:fraud_sdk_flutter/fraud_sdk_flutter.dart';
-import 'package:fraud_sdk_flutter/model/options.dart';
-import 'package:fraud_sdk_flutter/model/rule_action_dialog_theme.dart';
-import 'package:fraud_sdk_flutter/model/update_options.dart';
+import 'package:flutter_intelligence_sign3/flutter_intelligence_sign3.dart';
+import 'package:flutter_intelligence_sign3/model/options.dart';
+import 'package:flutter_intelligence_sign3/model/rule_action_dialog_theme.dart';
+import 'package:flutter_intelligence_sign3/model/update_options.dart';
 
 /// Android style (android/app/src/main/res/values/styles.xml) used for the
 /// rule action dialog.
@@ -111,11 +111,11 @@ class _HomePageState extends State<HomePage> {
     try {
       bool shown = false;
       if (Platform.isAndroid) {
-        shown = await Sign3Intelligence.showRuleActionDialogAndroid(
+        shown = await Sign3Intelligence.createRuleActionDialogAndroid(
           themeStyleName: androidRuleActionDialogStyle,
         );
       } else if (Platform.isIOS) {
-        shown = await Sign3Intelligence.showRuleActionDialogIos(
+        shown = await Sign3Intelligence.createRuleActionDialogIos(
           theme: iosRuleActionDialogTheme,
         );
       }
@@ -242,7 +242,7 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('fraud_sdk_flutter 2.1.4',
+              const Text('flutter_intelligence_sign3 3.0.2',
                   style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
               Text('Session ID: $_sessionId'),

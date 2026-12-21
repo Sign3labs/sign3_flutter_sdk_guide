@@ -62,6 +62,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_intelligence_sign3:
+    dependency: "direct main"
+    description:
+      name: flutter_intelligence_sign3
+      sha256: d3d40c316603116637094d6b0794b4b6740d95b6f0517c875072e0c29e26b340
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.2"
   flutter_lints:
     dependency: "direct dev"
     description:
@@ -75,14 +83,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  fraud_sdk_flutter:
-    dependency: "direct main"
-    description:
-      name: fraud_sdk_flutter
-      sha256: f231ac9108b842c05011c7d57e214f4f88f62f51f2d143658354263fa3d6135f
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.1.4"
   leak_tracker:
     dependency: transitive
     description:

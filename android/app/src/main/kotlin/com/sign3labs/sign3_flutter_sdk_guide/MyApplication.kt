@@ -1,11 +1,11 @@
 package com.sign3labs.sign3_flutter_sdk_guide
 
 import android.os.Build
-import com.sign3.intelligence.fraud_sdk_flutter.OptionsBuilder
-import com.sign3.intelligence.fraud_sdk_flutter.Sign3IntelligencePlugin
+import com.sign3.intelligence.flutter_intelligence_sign3.OptionsBuilder
+import com.sign3.intelligence.flutter_intelligence_sign3.Sign3IntelligencePlugin
 import io.flutter.app.FlutterApplication
 
-// Sign3 SDK init, as per the fraud_sdk_flutter integration guide.
+// Sign3 SDK init, as per the flutter_intelligence_sign3 integration guide.
 class MyApplication : FlutterApplication() {
     override fun onCreate() {
         super.onCreate()
@@ -15,6 +15,7 @@ class MyApplication : FlutterApplication() {
                 clientId = "<SIGN3_CLIENT_ID>",
                 secret = "<SIGN3_CLIENT_SECRET>",
                 env = OptionsBuilder.ENV_DEV,
+                baseUrl = "<baseurl>",
                 sslPinning = false
             )
             sign3IntelligencePlugin.initAsync(this)
