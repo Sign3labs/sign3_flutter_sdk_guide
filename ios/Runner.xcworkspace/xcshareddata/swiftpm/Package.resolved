@@ -1,15 +1,14 @@
 {
-  "originHash" : "168dd81dd600bc09fbb44e0cf6ff4c09f70d44f87ffb4de5764eda08dd9999cd",
   "pins" : [
     {
       "identity" : "sign3intelligence-ios-sdk-swift-package",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Sign3labs/sign3intelligence-ios-sdk-swift-package.git",
       "state" : {
-        "revision" : "25c4d72c2b06a311c44578f6b4bce79cd4b46212",
-        "version" : "1.1.9"
+        "revision" : "34059dca30a8d2d69db4f4975b39b6542e5ca1bb",
+        "version" : "1.1.10"
       }
     }
   ],
-  "version" : 3
+  "version" : 2
 }

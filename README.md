@@ -143,7 +143,7 @@ flutter config --enable-swift-package-manager
 
 The next `flutter run` / `flutter build ios` migrates your Xcode project and fetches the native Sign3Intelligence SDK automatically.
 
-The plugin's Swift package (`ios/flutter_intelligence_sign3/Package.swift`) pulls the native `Sign3Intelligence` iOS SDK (version `1.1.9`) from `https://github.com/Sign3labs/sign3intelligence-ios-sdk-swift-package.git`. You do not add the native SDK yourself. Xcode 15 or later is required, and the iOS deployment target must be 15.0 in `ios/Podfile` (if your app has one) and in the Runner target:
+The plugin's Swift package (`ios/flutter_intelligence_sign3/Package.swift`) pulls the native `Sign3Intelligence` iOS SDK (version `1.1.10`) from `https://github.com/Sign3labs/sign3intelligence-ios-sdk-swift-package.git`. You do not add the native SDK yourself. Xcode 15 or later is required, and the iOS deployment target must be 15.0 in `ios/Podfile` (if your app has one) and in the Runner target:
 
 ```ruby
 platform :ios, '15.0'
@@ -283,8 +283,8 @@ When the intelligence response carries a rule action of type WARNING or BLOCK, t
 
    | Platform | Function | Styling |
    |----------|----------|---------|
-   | iOS      | `Sign3Intelligence.showRuleActionDialogIos({RuleActionDialogTheme? theme})` | Colours passed from Dart |
-   | Android  | `Sign3Intelligence.showRuleActionDialogAndroid({String? themeStyleName})` | Style resource in your Android app |
+   | iOS      | `Sign3Intelligence.createRuleActionDialogIos({RuleActionDialogTheme? theme})` | Colours passed from Dart |
+   | Android  | `Sign3Intelligence.createRuleActionDialogAndroid({String? themeStyleName})` | Style resource in your Android app |
 
 3. Each function returns `true` if a dialog was shown and `false` if there was nothing to show. Calling a function on the other platform does nothing and returns `false`.
 
@@ -306,11 +306,11 @@ Future<void> getIntelligence() async {
     // 2. Show the rule action dialog for that response, if it has one.
     bool shown = false;
     if (Platform.isAndroid) {
-      shown = await Sign3Intelligence.showRuleActionDialogAndroid(
+      shown = await Sign3Intelligence.createRuleActionDialogAndroid(
         themeStyleName: 'Theme.MyApp.RuleActionDialog',
       );
     } else if (Platform.isIOS) {
-      shown = await Sign3Intelligence.showRuleActionDialogIos(
+      shown = await Sign3Intelligence.createRuleActionDialogIos(
         theme: const RuleActionDialogTheme(
           surfaceColor: Color(0xFFFFFFFF),
           titleColor: Color(0xFF232323),
@@ -434,6 +434,7 @@ Future<void> getIntelligence() async {
     "requestId": "403ad427-5018-47b9-b6e8-790e17a78201",
     "newDevice": false,
     "deviceId": "43fccb70-d64a-4c32-a251-f07c082d7034",
+    "sessionId": "c9df646d-75ef-44f8-af94-d07564a37a04",
     "vpn": false,
     "proxy": false,
     "emulator": true,
@@ -542,6 +543,7 @@ Future<void> getIntelligence() async {
 | requestId                 | string           | A unique identifier for the specific request.                                                                                                                                                                                                                                                                                                                                                                 | ""          |
 | newDevice                 | boolean          | Indicates if the device is new.                                                                                                                                                                                                                                                                                                                                                                               | false                     |
 | deviceId                  | string           | A unique identifier for the device.                                                                                                                                                                                                                                                                                                                                                                           | ""          |
+| sessionId                 | string           | A unique identifier for the current SDK session.                                                                                                                                                                                                                                                                                                                                                              | ""          |
 | vpn                       | boolean          | Indicates whether a VPN is active on the device.                                                                                                                                                                                                                                                                                                                                                              | false                     |
 | proxy                     | boolean          | Indicates whether a proxy server is in use.                                                                                                                                                                                                                                                                                                                                                                   | false                     |
 | emulator                  | boolean          | Indicates if the app is running on an emulator.                                                                                                                                                                                                                                                                                                                                                               | false                     |

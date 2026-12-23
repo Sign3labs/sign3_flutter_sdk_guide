@@ -15,4 +15,15 @@
     <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
         <item name="android:windowBackground">?android:colorBackground</item>
     </style>
+
+    <style name="Theme.MyApp.RuleActionDialog" parent="Sign3DialogTheme">
+        <item name="sign3DialogSurfaceColor">#FFFFFF</item>
+        <item name="sign3DialogTitleColor">#232323</item>
+        <item name="sign3DialogMessageColor">#2C2C2C</item>
+        <item name="sign3DialogAppTileColor">#F7F8F9</item>
+        <item name="sign3DialogRestrictedColor">#F44336</item>
+        <item name="sign3DialogWarningColor">#6200EE</item>
+        <item name="sign3DialogRestrictedButtonTextColor">#FFFFFF</item>
+        <item name="sign3DialogWarningButtonTextColor">#000000</item>
+    </style>
 </resources>
