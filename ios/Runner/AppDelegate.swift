@@ -16,7 +16,7 @@ import flutter_intelligence_sign3
         secret: "<SIGN3_CLIENT_SECRET>",
         env: OptionsBuilder.ENV_DEV,
         sslPinning: false,
-        baseUrl: "baseurl"
+        baseUrl: "<BASE_URL>"
       )
       flutterIntelligenceSign3Plugin.initAsync()
     }

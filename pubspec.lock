@@ -66,10 +66,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_intelligence_sign3
-      sha256: d3d40c316603116637094d6b0794b4b6740d95b6f0517c875072e0c29e26b340
+      sha256: "2ef2532f184dcc26cf3600af527378de33a0f6fc54181d060adbea86c0681e8d"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.2"
+    version: "3.0.3"
   flutter_lints:
     dependency: "direct dev"
     description:
